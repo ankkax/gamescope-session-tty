@@ -1,0 +1,20 @@
+[Unit]
+Description=Gamescope session for %i
+After=systemd-user-sessions.service getty@tty2.service
+Requires=getty@tty2.service
+
+[Service]
+Type=simple
+User=%i
+PAMName=login
+Environment="XDG_RUNTIME_DIR=/run/user/%U"
+WorkingDirectory=/home/%i
+ExecStart=/home/%i/.local/bin/gamescope-session
+StandardInput=tty
+StandardOutput=inherit
+TTYPath=/dev/tty2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
